@@ -11,8 +11,15 @@ connectDB();
 const app = express();
 
 // Middleware
-app.use(cors());
+// app.use(cors());
 app.use(express.json());
+app.use(cors({
+  origin: [
+    'http://localhost:5173', 
+    'https://project-management-dashboard-rho-seven.vercel.app' // Your live Vercel URL
+  ],
+  credentials: true
+}));
 
 // Main Auth Route Registration
 app.use('/api/auth', authRoutes);
